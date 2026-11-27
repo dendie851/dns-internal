@@ -1,6 +1,6 @@
 # Internal DNS Server Implementation Guide with BIND9 and Docker
 
-A comprehensive technical guide to understanding, deploying, and verifying an internal Domain Name System (DNS) server using **BIND9** and **Docker** for organizational environments.
+A comprehensive technical guide to understanding, deploying, and verifying an internal Domain Name System (DNS) server using **BIND9**  for organizational environments.
 
 ---
 
