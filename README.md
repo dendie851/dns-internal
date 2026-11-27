@@ -218,7 +218,7 @@ Server:  UnKnown
 Address: 192.168.100.80
 
 Name:    www.test1.int
-Address: 192.168.100.80
+Address: 192.168.201.2
 ```
 
 ### 4.2 Common Pitfalls & Solutions
