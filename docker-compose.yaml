@@ -1,0 +1,52 @@
+services:
+  bind9:
+    image: ubuntu/bind9:latest
+    container_name: bind9-internal
+    restart: unless-stopped
+    environment:
+      - BIND9_USER=bind
+      - TZ=Asia/Jakarta
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    volumes:
+      - ./config:/etc/bind
+      - ./records:/var/lib/bind
+      - bind_cache:/var/cache/bind
+    networks:
+      dns_net:
+        ipv4_address: 192.168.201.4
+
+  web1:
+    image: nginx:alpine
+    container_name: nginx-test1
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    volumes:
+      - ./html/test1:/usr/share/nginx/html:ro
+    networks:
+      dns_net:
+        ipv4_address: 192.168.201.2
+
+  web2:
+    image: nginx:alpine
+    container_name: nginx-test2
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    volumes:
+      - ./html/test2:/usr/share/nginx/html:ro
+    networks:
+      dns_net:
+        ipv4_address: 192.168.201.3
+
+volumes:
+  bind_cache:
+
+networks:
+  dns_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.201.0/24
